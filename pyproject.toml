@@ -1,0 +1,29 @@
+[project]
+name = "proposal-generator"
+version = "1.0.0"
+description = "AI-powered freelance proposal generator — reads job listings from Google Sheets and generates tailored PDF proposals"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0",
+    "gspread>=6.0",
+    "google-auth>=2.0",
+    "google-genai>=1.0",
+    "fpdf2>=2.8",
+    "groq>=0.10",
+    "openai>=1.0",
+]
+
+[project.scripts]
+proposal-gen = "proposal_generator.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["proposal_generator"]
+
+[tool.setuptools.package-dir]
+proposal_generator = "proposal_generator"
